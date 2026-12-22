@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.minifoxlabs.keity",
+  "latestVersionCode": 7,
+  "latestVersionName": "2.2",
+  "releaseStatus": "testing",
+  "releaseDate": "2026-12-22",
+  "detailsUrl": "https://minifoxlabs.com/keity.html",
+  "privacyUrl": "https://minifoxlabs.com/keity-privacy.html",
+  "languages": [
+    "en",
+    "ru",
+    "uk",
+    "pt",
+    "hi",
+    "es",
+    "zh",
+    "fr",
+    "de"
+  ]
+}

@@ -1,4 +1,4 @@
-const CACHE = "minifox-v8";
+const CACHE = "minifox-v9-keity";
 const CORE = [
   "./",
   "./index.html",
@@ -14,7 +14,11 @@ const CORE = [
   "./ai-studio/",
   "./ai-studio.css",
   "./ai-studio.js",
-  "./studio-content.js"
+  "./studio-content.js",
+  "./keity-content.js",
+  "./keity.html",
+  "./keity-privacy.html",
+  "./keity.css"
 ];
 
 self.addEventListener("install", event => {
@@ -38,6 +42,8 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  if (url.pathname === "/updates/keity.json") { event.respondWith(fetch(event.request, {cache:"no-store"})); return; }
+
   event.respondWith(
     fetch(event.request)
       .then(response => {
@@ -48,3 +54,4 @@ self.addEventListener("fetch", event => {
       .catch(() => caches.match(event.request))
   );
 });
+
