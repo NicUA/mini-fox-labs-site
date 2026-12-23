@@ -13,7 +13,7 @@ test('Studio preview sits between About and Android catalog', () => {
   assert(home.indexOf('id="ai-studio"') < home.indexOf('id="apps"'));
   assert.match(home, /href="\/ai-studio"/);
   assert.match(home, /Our Android apps/);
-  for (const app of ['work-time-tracker.html', 'flow.html', 'focus-fox.html']) assert(home.includes(app));
+  for (const app of ['work-time-tracker.html', 'flow.html', 'keity.html', 'nutricheck.html']) assert(home.includes(app));
 });
 test('All Studio strings have English and Russian translations', () => {
   for (const html of [home, studio]) {

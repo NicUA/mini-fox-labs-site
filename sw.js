@@ -1,4 +1,4 @@
-const CACHE = "minifox-v10-nutricheck";
+const CACHE = "minifox-v11-scroll";
 const CORE = [
   "./",
   "./index.html",

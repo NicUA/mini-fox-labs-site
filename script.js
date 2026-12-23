@@ -27,8 +27,6 @@ root.dataset.theme=localStorage.getItem("miniFoxTheme")==="dark"?"dark":"light";
  document.addEventListener("click",e=>{if(!e.target.closest(".language-wrap"))langMenu?.classList.remove("open")});
  menuBtn?.addEventListener("click",()=>mobile?.classList.toggle("open"));mobile?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>mobile.classList.remove("open")));
  if(year)year.textContent=new Date().getFullYear();
- const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}}),{threshold:.08});
- document.querySelectorAll(".reveal").forEach(x=>obs.observe(x));
  const form=document.getElementById("ideaForm");form?.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(form),name=fd.get("name")||"",email=fd.get("email")||"",idea=fd.get("idea")||"";
    const body=`Name: ${name}\nEmail: ${email}\n\nIdea / problem:\n${idea}`;location.href=`mailto:support@minifoxlabs.com?subject=${encodeURIComponent("App idea for Mini Fox Labs")}&body=${encodeURIComponent(body)}`;showToast("Opening your email app…")});
  function showToast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
