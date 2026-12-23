@@ -1,4 +1,4 @@
-const CACHE = "minifox-v11-scroll";
+const CACHE = "minifox-v12-jyotish";
 const CORE = [
   "./",
   "./index.html",
@@ -23,7 +23,8 @@ const CORE = [
   "./nutricheck.html",
   "./nutricheck-privacy.html",
   "./nutricheck.css",
-  "./assets/nutricheck-icon.png"
+  "./assets/nutricheck-icon.png",
+  "./jyotish.html", "./jyotish-privacy.html", "./jyotish-content.js", "./jyotish.css", "./assets/jyotish-icon.png"
 ];
 
 self.addEventListener("install", event => {
@@ -47,7 +48,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if ((url.pathname === "/updates/keity.json" || url.pathname === "/updates/nutricheck.json")) { event.respondWith(fetch(event.request, {cache:"no-store"})); return; }
+  if ((url.pathname === "/updates/keity.json" || url.pathname === "/updates/nutricheck.json" || url.pathname === "/updates/jyotish.json")) { event.respondWith(fetch(event.request, {cache:"no-store"})); return; }
 
   event.respondWith(
     fetch(event.request)
@@ -59,5 +60,6 @@ self.addEventListener("fetch", event => {
       .catch(() => caches.match(event.request))
   );
 });
+
 
 
